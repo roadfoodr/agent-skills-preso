@@ -526,3 +526,27 @@ title: It's Your Turn
 </div>
 
 <div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Resources
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Resources</h2>
+
+<div class="slide-text-col">
+
+- **Agent Skills spec:** [agentskills.io](https://agentskills.io/)
+  - Open `SKILL.md`-based standard for portable agent capabilities
+- **Skills directory:** [skills.sh](https://skills.sh)
+  - Browse and install with `npx skills add`; built by Vercel
+- **Intro video series:** [agentic-ventures.com/introduction-to-agent-skills](https://agentic-ventures.com/introduction-to-agent-skills)
+  - Eleanor Berger's four-part, no-code introduction to Agent Skills
+- **Deep dive reference:** [jutsu.sh](https://jutsu.sh)
+  - Anshumani Ruddra's guide to implementations, triggers, and evals
+
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
