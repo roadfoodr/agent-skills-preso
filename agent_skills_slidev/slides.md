@@ -311,8 +311,6 @@ title: Building Your First Skill
 <div class="slide-text-col">
 
 - **`skill-creator`** is a meta-skill from Anthropic that builds skills
-  - Available via `/plugin install skill-creator` in Claude Code
-  - Or claude.ai -> Settings -> Skills -> Plugin Directory
 - **What it does:**
   - Walks you through use case definition and trigger phrases
   - Generates a properly formatted `SKILL.md` with frontmatter
@@ -325,6 +323,38 @@ title: Building Your First Skill
 <div class="slide-image-col">
 
 <img src="/images/slide-ctx-05.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Practical Tips and Patterns
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Practical Tips and Patterns</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **Use a `references/style-guide.md`** for style and formatting rules
+  - Keep `SKILL.md` procedural -- the *how*; style guide holds the *look*
+  - **Don't write it from scratch** -- feed the agent existing examples and ask: *"Derive a style guide from these"*
+- **Include a knowledge base with a script abstraction**
+  - Local file, remote API, or database -- the agent shouldn't care which
+  - Put a `scripts/fetch_kb.py` in front of it; swap backends without touching `SKILL.md`
+- **When you see the agent writing similar ad-hoc code repeatedly**
+  - Worth asking: should this move into `scripts/`?
+  - A formalized script is testable, reusable, and token-free next time
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-06.png" />
 
 </div>
 </div>
@@ -347,7 +377,10 @@ title: Plugins
 - A plugin bundles skills + MCP servers + commands + hooks
 - **Before plugins:** copy folders manually, no versioning
 - **Now:** `/plugin install <name>@<market>` -- versioned, updateable
-- Plugins are **additive** -- existing skills in `~/.claude/skills/` keep working
+  - e.g. `/plugin install skill-creator` to get Anthropic's meta-skill
+- **Updates:** `/plugin update <name>` pulls the latest version
+  - Explicit versioning: author bumps `version` in `plugin.json` to release
+  - Commit-SHA versioning: every new commit is a new version (good for team plugins)
 
 </div>
 <div class="slide-image-col">
@@ -371,9 +404,13 @@ title: Marketplaces
 <div class="slide-grid">
 <div class="slide-text-col">
 
-- **Anthropic official** -- pre-installed in Claude Code, verified
+- **Access in Claude Code:** `/plugin` -> Discover tab, or browse at [claude.com/plugins](https://claude.com/plugins)
+- **Anthropic official marketplace** -- pre-installed, verified plugins
 - **`anthropics/skills` repo** -- document skills (docx, pdf, pptx, xlsx), source-available
-- **skills.sh** -- cross-tool registry, automated security scans
+- **[skills.sh](https://skills.sh)** -- Vercel's open cross-tool directory
+  - Indexes skills from GitHub across Claude Code, Codex, Gemini CLI, Copilot
+  - Community-published; tens of thousands of installs
+  - `npx skills add owner/repo` auto-detects your agent
 - **Trust caveat:** skills can run scripts on your machine -- audit before installing
 
 </div>
@@ -417,12 +454,55 @@ title: When to Use What
 
 ---
 layout: default
-title: Go Try It Tonight
+title: From Skill to Product
 ---
 
 <img src="/logo.svg" class="slide-logo" />
 
-<h2 class="slide-title">Go Try It Tonight</h2>
+<h2 class="slide-title">From Skill to Product</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- Skills aren't just personal tools -- they can ship inside your own apps
+- The **Claude Agent SDK** (Python / TypeScript) embeds the same loop that powers Claude Code
+- Point it at your skills directory and the same progressive disclosure applies
+
+```python
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+options = ClaudeAgentOptions(
+    cwd="/path/to/project",
+    setting_sources=["user", "project"],  # finds skills on disk
+    allowed_tools=["Skill", "Read", "Write", "Bash"],
+)
+async for message in query(
+    prompt="Help me process this report",
+    options=options,
+):
+    print(message)
+```
+
+- Same `SKILL.md` files, same trigger logic -- now inside your product
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-07.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: It's Your Turn
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">It's Your Turn</h2>
 
 <div class="slide-grid">
 <div class="slide-text-col">
@@ -430,9 +510,12 @@ title: Go Try It Tonight
 - The format is **barely a year old** -- spec fits on a couple pages
 - Already **cross-platform** across all major agent runtimes
 - Real distribution ecosystem: directories, marketplaces, scanners
-- **Homework:** pick the thing you most often re-explain to Claude
+- **Workflow 1:** pick the thing you most often re-explain to Claude
   - Run `/skill-creator`
   - Let it draft your first `SKILL.md`
+- **Workflow 2:** at the end of any productive agent session
+  - *"Now help me turn what we've done into a reusable skill"*
+  - Your next session starts with that knowledge already loaded
 
 </div>
 <div class="slide-image-col">
