@@ -1,0 +1,445 @@
+---
+theme: none
+fonts:
+  sans: Geist
+  mono: Geist Mono
+title: 'Agent Skills: Teaching AI Agents Your Tricks'
+background: '#F9FAF5'
+layout: center
+class: text-center
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+# Agent Skills
+## Reusable Knowledge for AI Agents
+
+<br>
+
+Michael Powers | Cville AI Explorers
+
+<br>
+
+[github.com/roadfoodr/agent-skills-preso](https://github.com/roadfoodr/agent-skills-preso)
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: The Single API Call
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Ancient History: The Single API Call</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- One request -> one response -- **stateless, no memory**
+- You send the full context every time
+- Each session starts from scratch
+
+```python
+import anthropic
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-4-7",
+    max_tokens=256,
+    messages=[
+        {"role": "user", "content": "Summarize this report."}
+    ]
+)
+print(response.content[0].text)
+# -> "The report covers Q3 revenue..."
+```
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-01.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Tool Use
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Nostalgia: Adding Tools to the Call</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- LLM returns a **`tool_use` block** instead of final text
+- Your code executes the function and sends the result back
+- LLM gets the result and writes the final response
+
+```python
+tools = [{"name": "read_file",
+           "description": "Read a file from disk",
+           "input_schema": {"type": "object",
+               "properties": {"path": {"type": "string"}}}}]
+
+response = client.messages.create(
+    model="claude-opus-4-7", tools=tools,
+    messages=[{"role": "user",
+                "content": "Summarize report.pdf"}]
+)
+# stop_reason == "tool_use"
+# -> your code: read_file(path="report.pdf")
+# -> result sent back -> LLM writes final answer
+```
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-02.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: The Agent Loop
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Recent History: The Agent Loop</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- A control loop runs **N turns** until the LLM says it's done
+- Each turn: reason -> call tools -> accumulate context -> repeat
+- **This is the foundation of every agent harness**
+
+```python
+messages = [{"role": "user", "content": user_prompt}]
+
+while True:
+    response = client.messages.create(
+        model="claude-opus-4-7",
+        tools=tools, messages=messages
+    )
+    if response.stop_reason == "end_turn":
+        break  # task complete
+
+    messages.append({"role": "assistant",
+                      "content": response.content})
+    for call in get_tool_calls(response):
+        messages.append(tool_result(call.id, execute(call)))
+```
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-03.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: The Agentic Harness
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Today: The Agentic Harness</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- The harness **wraps the model** and supplies everything it needs to act
+  - Tools (read files, run commands, search the web)
+  - Context management
+  - Execution environment
+- *"Claude Code serves as the agentic harness around Claude: it provides the tools, context management, and execution environment that turn a language model into a capable coding agent."* -- Anthropic docs
+- Modern harnesses you may already use:
+  - **Claude Code** - **Codex CLI** - **Gemini CLI** - **Cursor** - **GitHub Copilot**
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-04.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: What is an Agent Skill?
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">What is an Agent Skill?</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- A **folder** with a `SKILL.md` file and additional subdirectories-- that's it
+- Three things it packages:
+  1. **Instructions** -- the procedural "how we do X"
+  2. **Code** -- deterministic scripts (no token cost for logic)
+  3. **Resources** -- reference docs loaded on demand
+- **Open standard** ([agentskills.io](https://agentskills.io/)) -- works across Claude Code, Codex, Gemini CLI, Copilot
+
+</div>
+<div class="slide-image-col">
+
+```
+skill-name/
+|--- SKILL.md        # Required: YAML frontmatter
+|                   #   + Markdown instructions
+|--- scripts/        # Optional: Python, Bash, JS
+|--- references/     # Optional: docs, API specs
+|--- assets/         # Optional: templates, schemas
+\--- evals/          # Optional (recommended)
+    \--- evals.json  #   evaluation test cases
+```
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Anatomy of a SKILL.md
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Anatomy of a SKILL.md</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+**Where skills live:**
+- `~/.claude/skills/` -- personal, everywhere
+- `.claude/skills/` -- project-level, in git
+- `claude.ai` settings -> Skills (upload custom)
+
+**Frontmatter fields:**
+- `name` -- max 64 chars, lowercase + hyphens
+- `description` -- max 1024 chars; **this is the trigger**
+
+**Good description pattern:**
+- Verbs first: "Format", "Generate", "Extract"
+- Specific trigger phrases the user might say
+- Negative boundary: "Do NOT use for..."
+
+</div>
+<div class="slide-image-col">
+
+```yaml
+---
+name: quarterly-report
+description: Format and generate quarterly business
+  reports with standard section headings and an
+  executive summary. Use when the user asks to write,
+  format, or update a quarterly or annual report.
+  Do NOT use for ad-hoc data analysis.
+---
+
+## Instructions
+
+Use section order: Executive Summary, Financials,
+KPIs, Outlook.
+Always draft the executive summary first.
+See references/style-guide.md for formatting rules.
+```
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Progressive Disclosure
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Progressive Disclosure</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **Level 1 -- Advertise:** just `name` + `description` (~100 tokens/skill)
+- **Level 2 -- Activate:** full `SKILL.md` body, only when relevant
+- **Level 3 -- Drill in:** scripts, references, assets -- pulled file by file
+- Install **50 skills**, pay the cost of **half a page of text**
+- The **description is a trigger** -- vague descriptions are the #1 failure mode
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-04.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Building Your First Skill
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Building Your First Skill</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **`skill-creator`** is a meta-skill from Anthropic that builds skills
+  - Available via `/plugin install skill-creator` in Claude Code
+  - Or claude.ai -> Settings -> Skills -> Plugin Directory
+- **What it does:**
+  - Walks you through use case definition and trigger phrases
+  - Generates a properly formatted `SKILL.md` with frontmatter
+  - Flags over/under-triggering risks before you ship
+  - Iterative loop: draft -> test -> improve -> repeat
+- A working skill in **15-30 minutes** if you know your top 2-3 workflows
+- Invoke it: *"Use the skill-creator skill to help me build a skill for [X]"*
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-ctx-05.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Plugins
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Plugins: The Distribution Story</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **Skill** = the content. **Plugin** = the package.
+- A plugin bundles skills + MCP servers + commands + hooks
+- **Before plugins:** copy folders manually, no versioning
+- **Now:** `/plugin install <name>@<market>` -- versioned, updateable
+- Plugins are **additive** -- existing skills in `~/.claude/skills/` keep working
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-07.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Marketplaces
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Marketplaces</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **Anthropic official** -- pre-installed in Claude Code, verified
+- **`anthropics/skills` repo** -- document skills (docx, pdf, pptx, xlsx), source-available
+- **skills.sh** -- cross-tool registry, automated security scans
+- **Trust caveat:** skills can run scripts on your machine -- audit before installing
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-08.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: When to Use What
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">When to Use What</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- **Prompt** -- one-off instruction for a single chat
+- **Skill** -- reusable procedural knowledge across sessions
+- **Plugin** -- bundle of skills + extras for a team
+- **MCP server** -- access to an external API or live data
+- **Marketplace** -- discovery and updates for skills/plugins
+- They **compose**: a plugin ships skills that tell the agent which MCP tools to call
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-09.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
+
+---
+layout: default
+title: Go Try It Tonight
+---
+
+<img src="/logo.svg" class="slide-logo" />
+
+<h2 class="slide-title">Go Try It Tonight</h2>
+
+<div class="slide-grid">
+<div class="slide-text-col">
+
+- The format is **barely a year old** -- spec fits on a couple pages
+- Already **cross-platform** across all major agent runtimes
+- Real distribution ecosystem: directories, marketplaces, scanners
+- **Homework:** pick the thing you most often re-explain to Claude
+  - Run `/skill-creator`
+  - Let it draft your first `SKILL.md`
+
+</div>
+<div class="slide-image-col">
+
+<img src="/images/slide-10.png" />
+
+</div>
+</div>
+
+<div class="slide-footer">Cville AI Explorers - May 2025</div>
