@@ -2,7 +2,7 @@
 
 Source and exported artifacts for a talk on agent skills — the packaging format for reusable procedural knowledge in AI agent runtimes (Claude Code, Codex CLI, Gemini CLI, Copilot).
 
-Presented at [Cville AI Explorers](https://cvaiex.org), May 2025.
+Presented at [Cville AI Explorers](https://cvaiex.org), May 2026.
 
 ## What's here
 
