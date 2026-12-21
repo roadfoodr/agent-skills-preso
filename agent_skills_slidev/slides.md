@@ -22,7 +22,7 @@ Michael Powers | Cville AI Explorers
 
 [github.com/roadfoodr/agent-skills-preso](https://github.com/roadfoodr/agent-skills-preso)
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -63,7 +63,7 @@ print(response.content[0].text)
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -105,7 +105,7 @@ response = client.messages.create(
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -148,7 +148,7 @@ while True:
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -178,7 +178,7 @@ title: The Agentic Harness
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -216,7 +216,7 @@ skill-name/
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -268,7 +268,7 @@ See references/style-guide.md for formatting rules.
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -296,7 +296,7 @@ title: Progressive Disclosure
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -327,7 +327,7 @@ title: Building Your First Skill
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -359,7 +359,7 @@ title: Practical Tips and Patterns
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -390,7 +390,7 @@ title: Plugins
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -421,7 +421,7 @@ title: Marketplaces
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -450,7 +450,7 @@ title: When to Use What
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -493,7 +493,7 @@ async for message in query(
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -525,7 +525,7 @@ title: It's Your Turn
 </div>
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
 
 ---
 layout: default
@@ -549,4 +549,4 @@ title: Resources
 
 </div>
 
-<div class="slide-footer">Cville AI Explorers - May 2025</div>
+<div class="slide-footer">Cville AI Explorers - May 2026</div>
